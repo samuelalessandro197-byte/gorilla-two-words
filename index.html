@@ -2,33 +2,33 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <title>Gorilla Two Words - Online</title>
   <link rel="manifest" href="./manifest.json">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: sans-serif; touch-action: none; }
-    canvas { display: block; width: 100%; height: 100%; }
-    #aviso { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 6px 14px; border-radius: 8px; font-size: 12px; z-index: 30; pointer-events: none; }
-    #mascaraVR { position: fixed; inset: 0; display: none; pointer-events: none; z-index: 20; }
-    .lente { width: 50%; height: 100%; background: radial-gradient(circle at center, transparent 58%, #000 63%); }
-    #videoCam { display: none; }
-    #telaIntro { position: fixed; inset: 0; z-index: 100; background: #000; display: flex; align-items: center; justify-content: center; }
-    #textoIntro { color: #fff; font-size: 32px; font-weight: 900; letter-spacing: 2px; animation: cair 0.8s ease-out forwards; }
-    @keyframes cair { 0% { transform: translateY(-50vh); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
-    #telaSetup { position: fixed; inset: 0; z-index: 80; background: #0c180d; display: none; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 20px; }
-    #inputNome { width: 240px; padding: 12px; border-radius: 10px; border: 2px solid #66bb6a; background: #101c11; color: #fff; font-size: 16px; text-align: center; margin: 14px 0; }
-    #btnPermitir, #btnJogar { background: #2e7d32; color: #fff; border: 2px solid #81c784; padding: 14px 32px; font-size: 17px; font-weight: bold; border-radius: 12px; }
-    #menuPrincipal { position: fixed; inset: 0; z-index: 50; background: linear-gradient(90deg, rgba(8,16,9,0.95) 0%, rgba(8,16,9,0.6) 60%, transparent 100%); display: none; align-items: center; padding: 16px 6vw; color: #fff; pointer-events: none; }
-    #colunaEsquerda { display: flex; flex-direction: column; align-items: flex-start; pointer-events: auto; gap: 8px; }
-    #badgeBeta { background: #ff9800; color: #000; font-weight: bold; font-size: 10px; padding: 2px 8px; border-radius: 12px; }
-    .linha { display: flex; gap: 8px; align-items: center; }
-    #btnMic { background: #1b5e20; color: #fff; border: 1.5px solid #81c784; padding: 8px 12px; font-size: 12px; font-weight: bold; border-radius: 10px; }
-    #btnMic.mutado { background: #7f1d1d; border-color: #ef5350; }
-    #inputSala { width: 105px; padding: 8px; border-radius: 10px; border: 1.5px solid #66bb6a; background: #101c11; color: #fff; font-size: 12px; text-align: center; text-transform: uppercase; }
-    .corBtn { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
-    #btnJogar { opacity: 0.5; pointer-events: none; }
-    #btnJogar.pronto { opacity: 1; pointer-events: auto; background: #388e3c; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:sans-serif;touch-action:none}
+    canvas{display:block;width:100%;height:100%}
+    #aviso{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:6px 14px;border-radius:8px;font-size:12px;z-index:30;pointer-events:none}
+    #mascaraVR{position:fixed;inset:0;display:none;pointer-events:none;z-index:20}
+    .lente{width:50%;height:100%;background:radial-gradient(circle at center,transparent 58%,#000 63%)}
+    #videoCam{display:none}
+    #telaIntro{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center}
+    #textoIntro{color:#fff;font-size:32px;font-weight:900;letter-spacing:2px;animation:cair .8s ease-out forwards}
+    @keyframes cair{0%{transform:translateY(-50vh);opacity:0}100%{transform:translateY(0);opacity:1}}
+    #telaSetup{position:fixed;inset:0;z-index:80;background:#0c180d;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+    #inputNome{width:240px;padding:12px;border-radius:10px;border:2px solid #66bb6a;background:#101c11;color:#fff;font-size:16px;text-align:center;margin:14px 0}
+    #btnPermitir,#btnJogar{background:#2e7d32;color:#fff;border:2px solid #81c784;padding:14px 32px;font-size:17px;font-weight:bold;border-radius:12px}
+    #menuPrincipal{position:fixed;inset:0;z-index:50;background:linear-gradient(90deg,rgba(8,16,9,.95) 0%,rgba(8,16,9,.6) 60%,transparent 100%);display:none;align-items:center;padding:16px 6vw;color:#fff;pointer-events:none}
+    #colunaEsquerda{display:flex;flex-direction:column;align-items:flex-start;pointer-events:auto;gap:8px}
+    #badgeBeta{background:#ff9800;color:#000;font-weight:bold;font-size:10px;padding:2px 8px;border-radius:12px}
+    .linha{display:flex;gap:8px;align-items:center}
+    #btnMic{background:#1b5e20;color:#fff;border:1.5px solid #81c784;padding:8px 12px;font-size:12px;font-weight:bold;border-radius:10px}
+    #btnMic.mutado{background:#7f1d1d;border-color:#ef5350}
+    #inputSala{width:105px;padding:8px;border-radius:10px;border:1.5px solid #66bb6a;background:#101c11;color:#fff;font-size:12px;text-align:center;text-transform:uppercase}
+    .corBtn{width:22px;height:22px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+    #btnJogar{opacity:.5;pointer-events:none}
+    #btnJogar.pronto{opacity:1;pointer-events:auto;background:#388e3c}
   </style>
 </head>
 <body>
@@ -37,140 +37,49 @@
   <div id="menuPrincipal">
     <div id="colunaEsquerda">
       <div id="badgeBeta">beta online</div>
-      <h1 style="font-size:24px;">Gorilla Two Words</h1>
-      <div id="tagJogador" style="font-size:13px;color:#a5d6a7;">Jogador: Monke • Sala: PUBLICA</div>
+      <h1 style="font-size:24px">Gorilla Two Words</h1>
+      <div id="tagJogador" style="font-size:13px;color:#a5d6a7">Jogador: Monke • Sala: PUBLICA</div>
       <div class="linha"><button id="btnMic">MIC: ATIVO</button><input id="inputSala" type="text" maxlength="8" placeholder="CÓD. SALA"></div>
-      <div class="linha">
-        <span style="font-size:12px;">Cor:</span>
-        <div class="corBtn" data-cor="#ffffff" style="background:#777;"></div>
-        <div class="corBtn" data-cor="#2196f3" style="background:#2196f3;"></div>
-        <div class="corBtn" data-cor="#4caf50" style="background:#4caf50;"></div>
-        <div class="corBtn" data-cor="#f44336" style="background:#f44336;"></div>
-        <div class="corBtn" data-cor="#9c27b0" style="background:#9c27b0;"></div>
-        <div class="corBtn" data-cor="#ffb300" style="background:#ffb300;"></div>
-      </div>
+      <div class="linha"><span style="font-size:12px">Cor:</span><div class="corBtn" data-cor="#ffffff" style="background:#777"></div><div class="corBtn" data-cor="#2196f3" style="background:#2196f3"></div><div class="corBtn" data-cor="#4caf50" style="background:#4caf50"></div><div class="corBtn" data-cor="#f44336" style="background:#f44336"></div><div class="corBtn" data-cor="#9c27b0" style="background:#9c27b0"></div><div class="corBtn" data-cor="#ffb300" style="background:#ffb300"></div></div>
       <button id="btnJogar">CARREGANDO...</button>
-      <div style="font-size:11px;color:#90a4ae;">Multiplayer + Voz • By: yukkzx44</div>
+      <div style="font-size:11px;color:#90a4ae">Multiplayer + Voz • By: yukkzx44</div>
     </div>
   </div>
-  <div id="aviso" style="display:none;"></div>
+  <div id="aviso" style="display:none"></div>
   <div id="mascaraVR"><div class="lente"></div><div class="lente"></div></div>
   <video id="videoCam" playsinline autoplay muted></video>
+  <script>setTimeout(()=>{document.getElementById('telaIntro').style.display='none';document.getElementById('telaSetup').style.display='flex'},1800)</script>
   <script>
-    setTimeout(() => { document.getElementById('telaIntro').style.display = 'none'; document.getElementById('telaSetup').style.display = 'flex'; }, 1800);
-    const inputNome = document.getElementById('inputNome'), btnPermitir = document.getElementById('btnPermitir'), menuPrincipal = document.getElementById('menuPrincipal'), tagJogador = document.getElementById('tagJogador'), btnMic = document.getElementById('btnMic'), inputSala = document.getElementById('inputSala'), btnJogar = document.getElementById('btnJogar'), aviso = document.getElementById('aviso'), mascaraVR = document.getElementById('mascaraVR'), videoElement = document.getElementById('videoCam');
-    let nomeJogador = 'Monke', salaAtual = 'PUBLICA', corAtual = '#ffffff', micAtivo = true, streamMidia = null, mapaPronto = false, modeloBaseMonke = null;
-    function carregarScript(u) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = u; s.crossOrigin = 'anonymous'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
-    function atualizarTopo() { const c = inputSala.value.trim().toUpperCase(); salaAtual = c.length > 0 ? c : 'PUBLICA'; tagJogador.innerText = 'Jogador: ' + nomeJogador + ' • Sala: ' + salaAtual; }
-    inputSala.addEventListener('input', atualizarTopo);
-    btnMic.addEventListener('click', () => { micAtivo = !micAtivo; if (streamMidia) streamMidia.getAudioTracks().forEach(t => t.enabled = micAtivo); btnMic.innerText = micAtivo ? 'MIC: ATIVO' : 'MIC: MUTADO'; btnMic.classList.toggle('mutado', !micAtivo); });
-    document.querySelectorAll('.corBtn').forEach(b => b.addEventListener('click', () => { corAtual = b.getAttribute('data-cor'); if (window.vitrineObj) window.vitrineObj.traverse(n => { if (n.isMesh && n.material) n.material.color.set(corAtual); }); }));
-    btnPermitir.addEventListener('click', async () => {
-      nomeJogador = inputNome.value.trim() || 'Monke'; atualizarTopo();
-      try { streamMidia = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: 256, height: 192 }, audio: true }); videoElement.srcObject = streamMidia; await videoElement.play(); }
-      catch (e) { try { streamMidia = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: 256, height: 192 }, audio: false }); videoElement.srcObject = streamMidia; await videoElement.play(); } catch (err) {} }
-      document.getElementById('telaSetup').style.display = 'none'; menuPrincipal.style.display = 'flex';
-    });
-    async function iniciar() {
-      const b = 'https://' + 'cdn.jsdelivr.net' + '/npm/three@0.128.0';
-      await carregarScript(b + '/build/three.min.js'); await carregarScript(b + '/examples/js/loaders/GLTFLoader.js');
-      await carregarScript(b + '/examples/js/effects/StereoEffect.js'); await carregarScript(b + '/examples/js/controls/DeviceOrientationControls.js');
-      await carregarScript('https://' + 'unpkg.com' + '/peerjs@1.5.2/dist/peerjs.min.js'); rodarJogo();
-    }
-    function rodarJogo() {
-      const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c180d);
-      const jogador = new THREE.Group(); scene.add(jogador);
-      const camera = new THREE.PerspectiveCamera(85, window.innerWidth / window.innerHeight, 0.05, 550); camera.rotation.order = 'YXZ'; jogador.add(camera);
-      const vitrineMonke = new THREE.Group(); vitrineMonke.position.set(0.82, -0.35, -1.65); camera.add(vitrineMonke);
-      let antEsq = null, antDir = null, noChao = false, jogoIniciado = false, pisoMinimoY = -40, mapaCena = null;
-      const vel = new THREE.Vector3(), spawnPos = new THREE.Vector3(0, 5, 0), malhasChao = [], outrosJogadores = {};
-      const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); renderer.setPixelRatio(0.55); renderer.setSize(window.innerWidth, window.innerHeight); document.body.appendChild(renderer.domElement);
-      const effect = new THREE.StereoEffect(renderer); effect.eyeSeparation = 0.064; effect.setSize(window.innerWidth, window.innerHeight);
-      function ajustarTela() { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); effect.setSize(window.innerWidth, window.innerHeight); }
-      window.addEventListener('resize', ajustarTela); scene.add(new THREE.AmbientLight(0xffffff, 2.5));
-      function voltarSpawn() { jogador.position.copy(spawnPos); vel.set(0, 0, 0); }
-      const loader = new THREE.GLTFLoader();
-      loader.load('./monke.glb', g => {
-        modeloBaseMonke = g.scene; const b = new THREE.Box3().setFromObject(modeloBaseMonke), t = b.getSize(new THREE.Vector3()), m = Math.max(t.x, t.y, t.z);
-        if (m > 0) modeloBaseMonke.scale.setScalar(1.35 / m); modeloBaseMonke.position.sub(new THREE.Box3().setFromObject(modeloBaseMonke).getCenter(new THREE.Vector3()));
-        window.vitrineObj = modeloBaseMonke.clone(); window.vitrineObj.rotation.y = -0.35; vitrineMonke.add(window.vitrineObj);
-      });
-      loader.load('./mapa.glb', g => {
-        mapaCena = g.scene; const b = new THREE.Box3().setFromObject(mapaCena), t = b.getSize(new THREE.Vector3()), m = Math.max(t.x, t.y, t.z);
-        if (m > 0) mapaCena.scale.setScalar(120 / m); mapaCena.position.sub(new THREE.Box3().setFromObject(mapaCena).getCenter(new THREE.Vector3()));
-        pisoMinimoY = new THREE.Box3().setFromObject(mapaCena).min.y - 5;
-        mapaCena.traverse(c => { if (c.isMesh) { malhasChao.push(c); if (c.material) c.material.side = THREE.FrontSide; } });
-        mapaCena.visible = false; scene.add(mapaCena); mapaCena.updateMatrixWorld(true);
-        const hits = new THREE.Raycaster(new THREE.Vector3(0, 100, 0), new THREE.Vector3(0, -1, 0)).intersectObjects(malhasChao, false);
-        if (hits.length > 0) spawnPos.set(hits.at(0).point.x, hits.at(0).point.y + 1.6, hits.at(0).point.z);
-        mapaPronto = true; btnJogar.innerText = 'JOGAR ONLINE'; btnJogar.classList.add('pronto');
-      });
-      function criarAvatarRemoto(id, nome, cor) {
-        if (outrosJogadores[id]) return outrosJogadores[id];
-        const grp = new THREE.Group();
-        if (modeloBaseMonke) { const mesh = modeloBaseMonke.clone(); mesh.traverse(n => { if (n.isMesh && n.material) { n.material = n.material.clone(); n.material.color.set(cor || '#ffffff'); } }); grp.add(mesh); }
-        const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const ctx = cv.getContext('2d'); ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 0, 256, 64);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(nome || 'Monke', 128, 42);
-        const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv) })); tag.scale.set(1.4, 0.35, 1); tag.position.set(0, 1.1, 0); grp.add(tag);
-        scene.add(grp); outrosJogadores[id] = grp; return grp;
-      }
-      function iniciarMultiplayer() {
-        if (typeof Peer === 'undefined') return;
-        const prefixo = 'gtw-' + salaAtual.toLowerCase() + '-', meuSlot = Math.floor(Math.random() * 8) + 1, peer = new Peer(prefixo + meuSlot), conexoes = {};
-        function registrar(conn) {
-          if (!conn || conexoes[conn.peer]) return; conexoes[conn.peer] = conn;
-          conn.on('data', d => { if (d && d.tipo === 'pos') { const av = criarAvatarRemoto(conn.peer, d.nome, d.cor); av.position.set(d.x, d.y - 0.6, d.z); av.rotation.y = d.ry; } });
-          conn.on('close', () => { if (outrosJogadores[conn.peer]) { scene.remove(outrosJogadores[conn.peer]); delete outrosJogadores[conn.peer]; } delete conexoes[conn.peer]; });
-        }
-        peer.on('open', () => { for (let s = 1; s <= 8; s++) if (s !== meuSlot) { const c = peer.connect(prefixo + s); c.on('open', () => registrar(c)); if (streamMidia && streamMidia.getAudioTracks().length > 0) peer.call(prefixo + s, streamMidia); } });
-        peer.on('connection', c => c.on('open', () => registrar(c)));
-        peer.on('call', call => { call.answer(streamMidia || undefined); call.on('stream', rs => { const au = document.createElement('audio'); au.srcObject = rs; au.autoplay = true; }); });
-        setInterval(() => { const p = { tipo: 'pos', nome: nomeJogador, cor: corAtual, x: jogador.position.x, y: jogador.position.y, z: jogador.position.z, ry: camera.rotation.y }; Object.values(conexoes).forEach(c => { if (c.open) c.send(p); }); }, 90);
-      }
-      let giro = new THREE.DeviceOrientationControls(camera), temGiro = false;
-      window.addEventListener('deviceorientation', e => { if (e.alpha !== null || e.beta !== null) temGiro = true; });
-      function puxarChao(p) { const d = new THREE.Vector3(); camera.getWorldDirection(d); d.y = 0; d.normalize(); const v = Math.min(0.68, Math.max(0.34, p * 5.2)); vel.x = d.x * v; vel.z = d.z * v; if (p > 0.055 && noChao) { vel.y = Math.min(0.33, Math.max(0.20, p * 2.5)); noChao = false; } }
-      btnJogar.addEventListener('click', async () => {
-        if (!mapaPronto || jogoIniciado) return; jogoIniciado = true; atualizarTopo();
-        menuPrincipal.style.display = 'none'; vitrineMonke.visible = false; mascaraVR.style.display = 'flex'; aviso.style.display = 'block'; scene.background = new THREE.Color(0x87CEEB);
-        if (mapaCena) mapaCena.visible = true; voltarSpawn(); iniciarMultiplayer();
-        try { if (DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); giro = new THREE.DeviceOrientationControls(camera); } catch (e) {}
-        try { if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); setTimeout(ajustarTela, 200); } catch (e) {}
-        try {
-          aviso.innerText = nomeJogador + ' • Sala ' + salaAtual + ' (Online)';
-          if (!streamMidia) { streamMidia = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: 256, height: 192 }, audio: micAtivo }); videoElement.srcObject = streamMidia; await videoElement.play(); }
-          const baseMP = 'https://' + 'cdn.jsdelivr.net' + '/npm/@mediapipe/hands'; await carregarScript(baseMP + '/hands.js');
-          const det = new Hands({ locateFile: f => baseMP + '/' + f }); det.setOptions({ maxNumHands: 2, modelComplexity: 1, minDetectionConfidence: 0.35, minTrackingConfidence: 0.35 });
-          det.onResults(res => {
-            const l = res.multiHandLandmarks; if (!l || l.length === 0) { antEsq = null; antDir = null; return; }
-            let vE = false, vD = false;
-            for (let i = 0; i < l.length; i++) {
-              const pulso = l.at(i).at(0), dedo = l.at(i).at(9), mx = (pulso.x + dedo.x) * 0.5, my = (pulso.y + dedo.y) * 0.5;
-              if (mx >= 0.5) { vE = true; if (antEsq !== null && my - antEsq > 0.022) puxarChao(my - antEsq); else if (antEsq === null && my > 0.52) puxarChao(0.09); antEsq = my; }
-              else { vD = true; if (antDir !== null && my - antDir > 0.022) puxarChao(my - antDir); else if (antDir === null && my > 0.52) puxarChao(0.09); antDir = my; }
-            }
-            if (!vE) antEsq = null; if (!vD) antDir = null;
-          });
-          let oc = false; setInterval(async () => { if (videoElement.readyState >= 2 && !oc) { oc = true; try { await det.send({ image: videoElement }); } catch (e) {} oc = false; } }, 160);
-          setTimeout(() => aviso.style.display = 'none', 2500);
-        } catch (e) { aviso.innerText = 'Permita câmera e mic!'; }
-      });
-      const rayChao = new THREE.Raycaster(), rayParede = new THREE.Raycaster(); rayChao.far = 3.2; rayParede.far = 0.55; let ult = 0;
-      function animate(ag) {
-        requestAnimationFrame(animate); if (ag - ult < 41) return; ult = ag;
-        if (!jogoIniciado) { vitrineMonke.rotation.y += 0.02; renderer.render(scene, camera); return; }
-        if (giro && temGiro) giro.update();
-        if (malhasChao.length > 0) {
-          const passo = new THREE.Vector3(vel.x, 0, vel.z);
-          if (passo.lengthSq() > 0.00001) { rayParede.set(new THREE.Vector3(jogador.position.x, jogador.position.y + 0.1, jogador.position.z), passo.clone().normalize()); if (rayParede.intersectObjects(malhasChao, false).length === 0) jogador.position.add(passo); else { vel.x = 0; vel.z = 0; } }
-          vel.x *= noChao ? 0.88 : 0.965; vel.z *= noChao ? 0.88 : 0.965; vel.y -= 0.025; jogador.position.y += vel.y;
-          rayChao.set(new THREE.Vector3(jogador.position.x, jogador.position.y - 0.2, jogador.position.z), new THREE.Vector3(0, -1, 0));
-          const hits = rayChao.intersectObjects(malhasChao, true);
-          if (hits.length > 0 && hits.at(0).distance <= 1.85 && vel.y <= 0.05) { jogador.position.y = hits.at(0).point.y + 1.6; vel.y = 0; noChao = true; } else noChao = false;
-          if (jogador.position.y < pisoMinimoY) voltarSpawn();
-        }
-        effect.render(scene, camera);
-      }
+    const inputNome=document.getElementById('inputNome'),btnPermitir=document.getElementById('btnPermitir'),menuPrincipal=document.getElementById('menuPrincipal'),tagJogador=document.getElementById('tagJogador'),btnMic=document.getElementById('btnMic'),inputSala=document.getElementById('inputSala'),btnJogar=document.getElementById('btnJogar'),aviso=document.getElementById('aviso'),mascaraVR=document.getElementById('mascaraVR'),videoElement=document.getElementById('videoCam');
+    let nomeJogador='Monke',salaAtual='PUBLICA',corAtual='#ffffff',micAtivo=true,streamMidia=null,mapaPronto=false,modeloBaseMonke=null;
+    function carregarScript(u){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.crossOrigin='anonymous';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+    function atualizarTopo(){const c=inputSala.value.trim().toUpperCase();salaAtual=c.length>0?c:'PUBLICA';tagJogador.innerText='Jogador: '+nomeJogador+' • Sala: '+salaAtual}
+    inputSala.addEventListener('input',atualizarTopo);
+    btnMic.addEventListener('click',()=>{micAtivo=!micAtivo;if(streamMidia)streamMidia.getAudioTracks().forEach(t=>t.enabled=micAtivo);btnMic.innerText=micAtivo?'MIC: ATIVO':'MIC: MUTADO';btnMic.classList.toggle('mutado',!micAtivo)});
+    document.querySelectorAll('.corBtn').forEach(b=>b.addEventListener('click',()=>{corAtual=b.getAttribute('data-cor');if(window.vitrineObj)window.vitrineObj.traverse(n=>{if(n.isMesh&&n.material)n.material.color.set(corAtual)})}));
+    btnPermitir.addEventListener('click',async()=>{nomeJogador=inputNome.value.trim()||'Monke';atualizarTopo();try{streamMidia=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:256,height:192},audio:true});videoElement.srcObject=streamMidia;await videoElement.play()}catch(e){try{streamMidia=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:256,height:192},audio:false});videoElement.srcObject=streamMidia;await videoElement.play()}catch(err){}}document.getElementById('telaSetup').style.display='none';menuPrincipal.style.display='flex'});
+    async function iniciar(){const b='https://'+'cdn.jsdelivr.net'+'/npm/three@0.128.0';await carregarScript(b+'/build/three.min.js');await carregarScript(b+'/examples/js/loaders/GLTFLoader.js');await carregarScript(b+'/examples/js/effects/StereoEffect.js');await carregarScript(b+'/examples/js/controls/DeviceOrientationControls.js');await carregarScript('https://'+'unpkg.com'+'/peerjs@1.5.2/dist/peerjs.min.js');rodarJogo()}
+    function rodarJogo(){
+      const scene=new THREE.Scene();scene.background=new THREE.Color(0x0c180d);const jogador=new THREE.Group();scene.add(jogador);
+      const camera=new THREE.PerspectiveCamera(85,window.innerWidth/window.innerHeight,.05,550);camera.rotation.order='YXZ';jogador.add(camera);
+      const vitrineMonke=new THREE.Group();vitrineMonke.position.set(.82,-.35,-1.65);camera.add(vitrineMonke);
+      let antEsq=null,antDir=null,noChao=false,jogoIniciado=false,pisoMinimoY=-40,mapaCena=null;
+      const vel=new THREE.Vector3(),spawnPos=new THREE.Vector3(0,5,0),malhasChao=[],outrosJogadores={};
+      const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setPixelRatio(.55);renderer.setSize(window.innerWidth,window.innerHeight);document.body.appendChild(renderer.domElement);
+      const effect=new THREE.StereoEffect(renderer);effect.eyeSeparation=.064;effect.setSize(window.innerWidth,window.innerHeight);
+      function ajustarTela(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);effect.setSize(window.innerWidth,window.innerHeight)}
+      window.addEventListener('resize',ajustarTela);scene.add(new THREE.AmbientLight(0xffffff,2.5));
+      function voltarSpawn(){jogador.position.copy(spawnPos);vel.set(0,0,0)}
+      const loader=new THREE.GLTFLoader();
+      loader.load('./monke.glb',g=>{modeloBaseMonke=g.scene;const b=new THREE.Box3().setFromObject(modeloBaseMonke),t=b.getSize(new THREE.Vector3()),m=Math.max(t.x,t.y,t.z);if(m>0)modeloBaseMonke.scale.setScalar(1.35/m);modeloBaseMonke.position.sub(new THREE.Box3().setFromObject(modeloBaseMonke).getCenter(new THREE.Vector3()));window.vitrineObj=modeloBaseMonke.clone();window.vitrineObj.rotation.y=-.35;vitrineMonke.add(window.vitrineObj)});
+      loader.load('./mapa.glb',g=>{mapaCena=g.scene;const b=new THREE.Box3().setFromObject(mapaCena),t=b.getSize(new THREE.Vector3()),m=Math.max(t.x,t.y,t.z);if(m>0)mapaCena.scale.setScalar(120/m);mapaCena.position.sub(new THREE.Box3().setFromObject(mapaCena).getCenter(new THREE.Vector3()));pisoMinimoY=new THREE.Box3().setFromObject(mapaCena).min.y-5;mapaCena.traverse(c=>{if(c.isMesh){malhasChao.push(c);if(c.material)c.material.side=THREE.FrontSide}});mapaCena.visible=false;scene.add(mapaCena);mapaCena.updateMatrixWorld(true);const hits=new THREE.Raycaster(new THREE.Vector3(0,100,0),new THREE.Vector3(0,-1,0)).intersectObjects(malhasChao,false);if(hits.length>0)spawnPos.set(hits.at(0).point.x,hits.at(0).point.y+1.6,hits.at(0).point.z);mapaPronto=true;btnJogar.innerText='JOGAR ONLINE';btnJogar.classList.add('pronto')});
+      function criarAvatarRemoto(id,nome,cor){if(outrosJogadores[id])return outrosJogadores[id];const grp=new THREE.Group();if(modeloBaseMonke){const mesh=modeloBaseMonke.clone();mesh.traverse(n=>{if(n.isMesh&&n.material){n.material=n.material.clone();n.material.color.set(cor||'#ffffff')}});grp.add(mesh)}const cv=document.createElement('canvas');cv.width=256;cv.height=64;const ctx=cv.getContext('2d');ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,0,256,64);ctx.fillStyle='#fff';ctx.font='bold 28px sans-serif';ctx.textAlign='center';ctx.fillText(nome||'Monke',128,42);const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv)}));tag.scale.set(1.4,.35,1);tag.position.set(0,1.1,0);grp.add(tag);scene.add(grp);outrosJogadores[id]=grp;return grp}
+      function iniciarMultiplayer(){if(typeof Peer==='undefined')return;const prefixo='gtw-'+salaAtual.toLowerCase()+'-',meuSlot=Math.floor(Math.random()*8)+1,peer=new Peer(prefixo+meuSlot),conexoes={};function registrar(conn){if(!conn||conexoes[conn.peer])return;conexoes[conn.peer]=conn;conn.on('data',d=>{if(d&&d.tipo==='pos'){const av=criarAvatarRemoto(conn.peer,d.nome,d.cor);av.position.set(d.x,d.y-.6,d.z);av.rotation.y=d.ry}});conn.on('close',()=>{if(outrosJogadores[conn.peer]){scene.remove(outrosJogadores[conn.peer]);delete outrosJogadores[conn.peer]}delete conexoes[conn.peer]})}peer.on('open',()=>{for(let s=1;s<=8;s++)if(s!==meuSlot){const c=peer.connect(prefixo+s);c.on('open',()=>registrar(c));if(streamMidia&&streamMidia.getAudioTracks().length>0)peer.call(prefixo+s,streamMidia)}});peer.on('connection',c=>c.on('open',()=>registrar(c)));peer.on('call',call=>{call.answer(streamMidia||undefined);call.on('stream',rs=>{const au=document.createElement('audio');au.srcObject=rs;au.autoplay=true})});setInterval(()=>{const p={tipo:'pos',nome:nomeJogador,cor:corAtual,x:jogador.position.x,y:jogador.position.y,z:jogador.position.z,ry:camera.rotation.y};Object.values(conexoes).forEach(c=>{if(c.open)c.send(p)})},90)}
+      let giro=new THREE.DeviceOrientationControls(camera),temGiro=false;window.addEventListener('deviceorientation',e=>{if(e.alpha!==null||e.beta!==null)temGiro=true});
+      function puxarChao(p){const d=new THREE.Vector3();camera.getWorldDirection(d);d.y=0;d.normalize();const v=Math.min(.68,Math.max(.34,p*5.2));vel.x=d.x*v;vel.z=d.z*v;if(p>.055&&noChao){vel.y=Math.min(.33,Math.max(.20,p*2.5));noChao=false}}
+      btnJogar.addEventListener('click',async()=>{if(!mapaPronto||jogoIniciado)return;jogoIniciado=true;atualizarTopo();menuPrincipal.style.display='none';vitrineMonke.visible=false;mascaraVR.style.display='flex';aviso.style.display='block';scene.background=new THREE.Color(0x87CEEB);if(mapaCena)mapaCena.visible=true;voltarSpawn();iniciarMultiplayer();try{if(DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission();giro=new THREE.DeviceOrientationControls(camera)}catch(e){}try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();setTimeout(ajustarTela,200)}catch(e){}try{aviso.innerText=nomeJogador+' • Sala '+salaAtual+' (Online)';if(!streamMidia){streamMidia=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:256,height:192},audio:micAtivo});videoElement.srcObject=streamMidia;await videoElement.play()}const s=document.createElement('script');s.src='https://'+'cdn.jsdelivr.net'+'/npm/@mediapipe/hands/hands.js';s.onload=()=>{const det=new Hands({locateFile:f=>'https://'+'cdn.jsdelivr.net'+'/npm/@mediapipe/hands/'+f});det.setOptions({maxNumHands:2,modelComplexity:1,minDetectionConfidence:.35,minTrackingConfidence:.35});det.onResults(res=>{const l=res.multiHandLandmarks;if(!l||l.length===0){antEsq=null;antDir=null;return}let vE=false,vD=false;for(let i=0;i<l.length;i++){const pulso=l.at(i).at(0),dedo=l.at(i).at(9),mx=(pulso.x+dedo.x)*.5,my=(pulso.y+dedo.y)*.5;if(mx>=.5){vE=true;if(antEsq!==null&&my-antEsq>.022)puxarChao(my-antEsq);else if(antEsq===null&&my>.52)puxarChao(.09);antEsq=my}else{vD=true;if(antDir!==null&&my-antDir>.022)puxarChao(my-antDir);else if(antDir===null&&my>.52)puxarChao(.09);antDir=my}}if(!vE)antEsq=null;if(!vD)antDir=null});let oc=false;setInterval(async()=>{if(videoElement.readyState>=2&&!oc){oc=true;try{await det.send({image:videoElement})}catch(e){}oc=false}},160)};document.head.appendChild(s);setTimeout(()=>aviso.style.display='none',2500)}catch(e){aviso.innerText='Permita câmera e mic!'}});
+      const rayChao=new THREE.Raycaster(),rayParede=new THREE.Raycaster();rayChao.far=3.2;rayParede.far=.55;let ult=0;
+      function animate(ag){requestAnimationFrame(animate);if(ag-ult<41)return;ult=ag;if(!jogoIniciado){vitrineMonke.rotation.y+=.02;renderer.render(scene,camera);return}if(giro&&temGiro)giro.update();if(malhasChao.length>0){const passo=new THREE.Vector3(vel.x,0,vel.z);if(passo.lengthSq()>.00001){rayParede.set(new THREE.Vector3(jogador.position.x,jogador.position.y+.1,jogador.position.z),passo.clone().normalize());if(rayParede.intersectObjects(malhasChao,false).length===0)jogador.position.add(passo);else{vel.x=0;vel.z=0}}vel.x*=noChao?.88:.965;vel.z*=noChao?.88:.965;vel.y-=.025;jogador.position.y+=vel.y;rayChao.set(new THREE.Vector3(jogador.position.x,jogador.position.y-.2,jogador.position.z),new THREE.Vector3(0,-1,0));const hits=rayChao.intersectObjects(malhasChao,true);if(hits.length>0&&hits.at(0).distance<=1.85&&vel.y<=.05){jogador.position.y=hits.at(0).point.y+1.6;vel.y=0;noChao=true}else noChao=false;if(jogador.position.y<pisoMinimoY)voltarSpawn()}effect.render(scene,camera)}
       requestAnimationFrame(animate);
     }
     iniciar();
