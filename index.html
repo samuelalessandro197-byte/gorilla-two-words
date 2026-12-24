@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Gorilla Two Words - Online</title>
+  <title>Gorilla Two Words - Beta</title>
   <link rel="manifest" href="./manifest.json">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -13,13 +13,13 @@
     #mascaraVR { position: fixed; inset: 0; display: none; pointer-events: none; z-index: 20; }
     .lente { width: 50%; height: 100%; background: radial-gradient(circle at center, transparent 58%, #000 63%); }
     #videoCam { display: none; }
-    #telaIntro { position: fixed; inset: 0; z-index: 100; background: #000; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s; }
-    #textoIntro { color: #fff; font-size: 32px; font-weight: 900; letter-spacing: 2px; animation: cair 1s ease-out forwards; }
-    @keyframes cair { 0% { transform: translateY(-65vh); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
-    #telaSetup { position: fixed; inset: 0; z-index: 80; background: radial-gradient(circle, #142416, #070a07); display: none; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 20px; }
-    #inputNome { width: 250px; padding: 12px; border-radius: 10px; border: 2px solid #66bb6a; background: #101c11; color: #fff; font-size: 16px; text-align: center; margin: 14px 0; }
+    #telaIntro { position: fixed; inset: 0; z-index: 100; background: #000; display: flex; align-items: center; justify-content: center; transition: opacity 0.4s; }
+    #textoIntro { color: #fff; font-size: 32px; font-weight: 900; letter-spacing: 2px; animation: cair 0.8s ease-out forwards; }
+    @keyframes cair { 0% { transform: translateY(-50vh); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+    #telaSetup { position: fixed; inset: 0; z-index: 80; background: #0c180d; display: none; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 20px; }
+    #inputNome { width: 240px; padding: 12px; border-radius: 10px; border: 2px solid #66bb6a; background: #101c11; color: #fff; font-size: 16px; text-align: center; margin: 14px 0; }
     #btnPermitir, #btnJogar { background: #2e7d32; color: #fff; border: 2px solid #81c784; padding: 14px 32px; font-size: 17px; font-weight: bold; border-radius: 12px; }
-    #menuPrincipal { position: fixed; inset: 0; z-index: 50; background: linear-gradient(90deg, rgba(8,16,9,0.95) 0%, rgba(8,16,9,0.65) 55%, transparent 100%); display: none; align-items: center; padding: 16px 6vw; color: #fff; pointer-events: none; }
+    #menuPrincipal { position: fixed; inset: 0; z-index: 50; background: linear-gradient(90deg, rgba(8,16,9,0.95) 0%, rgba(8,16,9,0.6) 60%, transparent 100%); display: none; align-items: center; padding: 16px 6vw; color: #fff; pointer-events: none; }
     #colunaEsquerda { display: flex; flex-direction: column; align-items: flex-start; pointer-events: auto; gap: 8px; }
     #badgeBeta { background: #ff9800; color: #000; font-weight: bold; font-size: 10px; padding: 2px 8px; border-radius: 12px; }
     .linha { display: flex; gap: 8px; align-items: center; }
@@ -34,15 +34,14 @@
 <body>
   <div id="telaIntro"><div id="textoIntro">By: yukkzx44</div></div>
   <div id="telaSetup">
-    <h2>SEU PERFIL GORILLA</h2>
-    <p style="font-size:13px;color:#b0bec5;margin-top:6px;">Escolha seu nome e permita câmera e microfone:</p>
+    <h2>PERFIL GORILLA</h2>
     <input id="inputNome" type="text" maxlength="16" value="Monke">
     <button id="btnPermitir">PERMITIR CÂMERA E MIC</button>
   </div>
   <div id="menuPrincipal">
     <div id="colunaEsquerda">
       <div id="badgeBeta">beta online</div>
-      <h1 style="font-size:25px;">Gorilla Two Words</h1>
+      <h1 style="font-size:24px;">Gorilla Two Words</h1>
       <div id="tagJogador" style="font-size:13px;color:#a5d6a7;">Jogador: Monke • Sala: PUBLICA</div>
       <div class="linha">
         <button id="btnMic">MIC: ATIVO</button>
@@ -65,7 +64,7 @@
   <div id="mascaraVR"><div class="lente"></div><div class="lente"></div></div>
   <video id="videoCam" playsinline autoplay muted></video>
   <script>
-    setTimeout(() => { document.getElementById('telaIntro').style.display = 'none'; document.getElementById('telaSetup').style.display = 'flex'; }, 2200);
+    setTimeout(() => { document.getElementById('telaIntro').style.display = 'none'; document.getElementById('telaSetup').style.display = 'flex'; }, 1800);
     const inputNome = document.getElementById('inputNome'), btnPermitir = document.getElementById('btnPermitir'), menuPrincipal = document.getElementById('menuPrincipal'), tagJogador = document.getElementById('tagJogador'), btnMic = document.getElementById('btnMic'), inputSala = document.getElementById('inputSala'), btnJogar = document.getElementById('btnJogar'), aviso = document.getElementById('aviso'), mascaraVR = document.getElementById('mascaraVR'), videoElement = document.getElementById('videoCam');
     let nomeJogador = 'Monke', salaAtual = 'PUBLICA', corAtual = '#ffffff', micAtivo = true, streamMidia = null, mapaPronto = false, modeloBaseMonke = null;
     function carregarScript(u) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = u; s.crossOrigin = 'anonymous'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
@@ -80,10 +79,10 @@
       document.getElementById('telaSetup').style.display = 'none'; menuPrincipal.style.display = 'flex';
     });
     async function iniciar() {
-      const b = 'https://' + 'cdn.jsdelivr.net' + '/npm/three@0.128.0';
+      const b = 'https://jsdelivr.net';
       await carregarScript(b + '/build/three.min.js'); await carregarScript(b + '/examples/js/loaders/GLTFLoader.js');
       await carregarScript(b + '/examples/js/effects/StereoEffect.js'); await carregarScript(b + '/examples/js/controls/DeviceOrientationControls.js');
-      await carregarScript('https://' + 'unpkg.com' + '/peerjs@1.5.2/dist/peerjs.min.js'); rodarJogo();
+      await carregarScript('https://unpkg.com'); rodarJogo();
     }
     function rodarJogo() {
       const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c180d);
@@ -110,7 +109,7 @@
         mapaCena.traverse(c => { if (c.isMesh) { malhasChao.push(c); if (c.material) c.material.side = THREE.FrontSide; } });
         mapaCena.visible = false; scene.add(mapaCena); mapaCena.updateMatrixWorld(true);
         const hits = new THREE.Raycaster(new THREE.Vector3(0, 100, 0), new THREE.Vector3(0, -1, 0)).intersectObjects(malhasChao, false);
-        if (hits.length > 0) spawnPos.set(hits.at(0).point.x, hits.at(0).point.y + 1.6, hits.at(0).point.z);
+        if (hits.length > 0) spawnPos.set(hits[0].point.x, hits[0].point.y + 1.6, hits[0].point.z);
         mapaPronto = true; btnJogar.innerText = 'JOGAR ONLINE'; btnJogar.classList.add('pronto');
       });
       function criarAvatarRemoto(id, nome, cor) {
@@ -147,42 +146,4 @@
         try {
           aviso.innerText = nomeJogador + ' • Sala ' + salaAtual + ' (Online)';
           if (!streamMidia) { streamMidia = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: 256, height: 192 }, audio: micAtivo }); videoElement.srcObject = streamMidia; await videoElement.play(); }
-          const baseMP = 'https://' + 'cdn.jsdelivr.net' + '/npm/@mediapipe/hands'; await carregarScript(baseMP + '/hands.js');
-          const det = new Hands({ locateFile: f => baseMP + '/' + f }); det.setOptions({ maxNumHands: 2, modelComplexity: 1, minDetectionConfidence: 0.35, minTrackingConfidence: 0.35 });
-          det.onResults(res => {
-            const l = res.multiHandLandmarks; if (!l || l.length === 0) { antEsq = null; antDir = null; return; }
-            let vE = false, vD = false;
-            for (let i = 0; i < l.length; i++) {
-              const pulso = l.at(i).at(0), dedo = l.at(i).at(9), mx = (pulso.x + dedo.x) * 0.5, my = (pulso.y + dedo.y) * 0.5;
-              if (mx >= 0.5) { vE = true; if (antEsq !== null && my - antEsq > 0.022) puxarChao(my - antEsq); else if (antEsq === null && my > 0.52) puxarChao(0.09); antEsq = my; }
-              else { vD = true; if (antDir !== null && my - antDir > 0.022) puxarChao(my - antDir); else if (antDir === null && my > 0.52) puxarChao(0.09); antDir = my; }
-            }
-            if (!vE) antEsq = null; if (!vD) antDir = null;
-          });
-          let oc = false; setInterval(async () => { if (videoElement.readyState >= 2 && !oc) { oc = true; try { await det.send({ image: videoElement }); } catch (e) {} oc = false; } }, 160);
-          setTimeout(() => aviso.style.display = 'none', 2500);
-        } catch (e) { aviso.innerText = 'Permita câmera e mic!'; }
-      });
-      const rayChao = new THREE.Raycaster(), rayParede = new THREE.Raycaster(); rayChao.far = 3.2; rayParede.far = 0.55; let ult = 0;
-      function animate(ag) {
-        requestAnimationFrame(animate); if (ag - ult < 41) return; ult = ag;
-        if (!jogoIniciado) { vitrineMonke.rotation.y += 0.02; renderer.render(scene, camera); return; }
-        if (giro && temGiro) giro.update();
-        if (malhasChao.length > 0) {
-          const passo = new THREE.Vector3(vel.x, 0, vel.z);
-          if (passo.lengthSq() > 0.00001) { rayParede.set(new THREE.Vector3(jogador.position.x, jogador.position.y + 0.1, jogador.position.z), passo.clone().normalize()); if (rayParede.intersectObjects(malhasChao, false).length === 0) jogador.position.add(passo); else { vel.x = 0; vel.z = 0; } }
-          vel.x *= noChao ? 0.88 : 0.965; vel.z *= noChao ? 0.88 : 0.965; vel.y -= 0.025; jogador.position.y += vel.y;
-          rayChao.set(new THREE.Vector3(jogador.position.x, jogador.position.y - 0.2, jogador.position.z), new THREE.Vector3(0, -1, 0));
-          const hits = rayChao.intersectObjects(malhasChao, true);
-          if (hits.length > 0 && hits.at(0).distance <= 1.85 && vel.y <= 0.05) { jogador.position.y = hits.at(0).point.y + 1.6; vel.y = 0; noChao = true; } else noChao = false;
-          if (jogador.position.y < pisoMinimoY) voltarSpawn();
-        }
-        effect.render(scene, camera);
-      }
-      requestAnimationFrame(animate);
-    }
-    iniciar();
-      </script>
-</body>
-</html>
-
+          const baseMP = 'https://jsdelivr.net'; await carregarScript(baseMP + '/hands.js');
