@@ -65,6 +65,9 @@
   <div id="mascaraVR"><div class="lente"></div><div class="lente"></div></div>
   <video id="videoCam" playsinline autoplay muted></video>
   <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
+    }
     const telaIntro = document.getElementById('telaIntro'), telaSetup = document.getElementById('telaSetup'), inputNome = document.getElementById('inputNome'), btnPermitir = document.getElementById('btnPermitir'), menuPrincipal = document.getElementById('menuPrincipal'), tagJogador = document.getElementById('tagJogador'), btnMic = document.getElementById('btnMic'), inputSala = document.getElementById('inputSala'), btnJogar = document.getElementById('btnJogar'), aviso = document.getElementById('aviso'), mascaraVR = document.getElementById('mascaraVR'), videoElement = document.getElementById('videoCam');
     let nomeJogador = 'Monke', salaAtual = 'PUBLICA', micAtivo = true, streamMidia = null, mapaPronto = false, modeloMonkeRef = null;
 
@@ -211,10 +214,8 @@
         scene.background = new THREE.Color(0x87CEEB);
         if (mapaCena) mapaCena.visible = true;
         voltarSpawn();
-
         try { if (DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); giro = new THREE.DeviceOrientationControls(camera); } catch (e) {}
         try { if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); setTimeout(ajustarTela, 200); } catch (e) {}
-
         try {
           aviso.innerText = nomeJogador + ' • Sala ' + salaAtual;
           if (!streamMidia) {
@@ -257,7 +258,6 @@
       const rayChao = new THREE.Raycaster(), rayParede = new THREE.Raycaster();
       rayChao.far = 3.2; rayParede.far = 0.55;
       let ult = 0;
-
       function animate(ag) {
         requestAnimationFrame(animate);
         if (ag - ult < 41) return;
