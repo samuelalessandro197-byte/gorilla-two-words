@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gorilla-two-words-v1';
+const CACHE_NAME = 'gorilla-two-words-v2';
 const ARQUIVOS = ['./', './index.html', './mapa.glb', './monke.glb', './manifest.json'];
 
 self.addEventListener('install', (e) => {
